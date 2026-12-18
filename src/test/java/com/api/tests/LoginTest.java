@@ -4,8 +4,10 @@ import com.api.base.Authentication;
 import com.api.models.request.LoginRequest;
 import com.api.models.response.LoginResponse;
 import io.restassured.response.Response;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
+@Listeners(com.api.listeners.TestListener.class)
 public class LoginTest {
 
     @Test

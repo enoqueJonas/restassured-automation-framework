@@ -2,13 +2,19 @@ package com.api.base;
 
 import static  io.restassured.RestAssured.*;
 
+import com.api.filters.LoggingFilter;
 import com.api.models.request.LoginRequest;
+import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
 import io.restassured.specification.SpecificationQuerier;
 
 public class BaseService {
+
+    static {
+        RestAssured.filters(new LoggingFilter());
+    }
 
     private static final String BASE_URL =
             "https://api.qaautomationlabs.com/";
