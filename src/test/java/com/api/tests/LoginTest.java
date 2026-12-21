@@ -6,14 +6,16 @@ import com.api.models.response.LoginResponse;
 import io.restassured.response.Response;
 import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
+import io.github.cdimascio.dotenv.Dotenv;
 
 @Listeners(com.api.listeners.TestListener.class)
 public class LoginTest {
 
     @Test
     public void LoginTest() {
+        Dotenv dotenv = Dotenv.configure().ignoreIfMissing().load();
         Authentication authService = new Authentication();
-        LoginRequest loginRequest = new LoginRequest("qa@demo.io", "Password123");
+        LoginRequest loginRequest = new LoginRequest(dotenv.get("API_EMAIL"), dotenv.get("API_PASSWORD"));
         Response response = authService.login(loginRequest);
 
        response.prettyPrint();

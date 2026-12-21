@@ -23,12 +23,10 @@ public class LoggingFilter implements Filter {
     public void logRequest(FilterableRequestSpecification filterableResponseSpecification){
         logger.info("BASE_URI: "+ filterableResponseSpecification.getURI());
         logger.info("Request Header: "+ filterableResponseSpecification.getHeaders());
-        logger.info("Payloag: "+filterableResponseSpecification.getBody());
     }
 
     public  void logResponse(Response response) {
         logger.info("Status Code: "+ response.getStatusCode());
-        logger.info("Response Payload: "+ response.getBody());
         logger.info("Response Headers: "+response.getHeaders());
     }
 
