@@ -8,7 +8,7 @@ import org.testng.annotations.Test;
 
 public class RegisterTest {
 
-    @Test
+    @Test(groups = {"mutating", "regression"})
     public void registrationTest(){
         RegisterRequest registerRequest = new RegisterRequest.Builder().name("enoque")
                 .email("enoque@gmail.com")
