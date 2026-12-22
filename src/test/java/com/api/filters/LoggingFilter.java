@@ -10,9 +10,18 @@ import io.restassured.specification.FilterableResponseSpecification;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.LogManager;
 
+import java.util.Locale;
+import java.util.Set;
+
 public class LoggingFilter implements Filter {
 
     private static  final Logger logger = LogManager.getLogger(LoggingFilter.class);
+
+    private static final Set SAFE_HEADERS = Set.of(
+            "content-type",
+            "accept",
+            "content-length"
+    );
 
     @Override
     public Response filter(FilterableRequestSpecification filterableRequestSpecification, FilterableResponseSpecification filterableResponseSpecification, FilterContext filterContext) {
@@ -27,7 +36,7 @@ public class LoggingFilter implements Filter {
         Headers allHeaders = filterableResponseSpecification.getHeaders();
 
         for(Header header : allHeaders){
-            if("Authorization".equalsIgnoreCase((header.getName()))){
+            if(!SAFE_HEADERS.contains((header.getName().toLowerCase(Locale.ROOT)))){
                 continue;
             }
             logger.info(header.getName()+" : "+header.getValue());
@@ -38,7 +47,7 @@ public class LoggingFilter implements Filter {
         Headers allHeaders = response.getHeaders();
         logger.info("Status Code: "+ response.getStatusCode());
         for(Header header : allHeaders){
-            if("Authorization".equalsIgnoreCase((header.getName()))){
+            if(!SAFE_HEADERS.contains((header.getName().toLowerCase(Locale.ROOT)))){
                 continue;
             }
             logger.info(header.getName()+" : "+header.getValue());

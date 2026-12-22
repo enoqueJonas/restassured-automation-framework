@@ -23,7 +23,7 @@ public class TestListener implements ITestListener, ISuiteListener {
         logger.info("Test Element Finished!!");
         logger.info("Passed: "+context.getPassedTests().size());
         logger.warn("Skipped: "+context.getSkippedTests().size());
-        logger.info("Failed: "+context.getFailedTests().size());
+        logger.error("Failed: "+context.getFailedTests().size());
     }
 
     @Override
