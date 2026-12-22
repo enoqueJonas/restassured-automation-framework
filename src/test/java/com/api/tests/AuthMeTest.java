@@ -4,6 +4,7 @@ import com.api.base.Authentication;
 import com.api.models.request.LoginRequest;
 import com.api.models.response.LoginResponse;
 import com.api.models.response.ProfileResponse;
+import io.github.cdimascio.dotenv.Dotenv;
 import org.testng.annotations.Test;
 
 import java.util.HashMap;
@@ -14,9 +15,13 @@ public class AuthMeTest {
 
     @Test
     public void retrieveProfileInfoTest(){
+        Dotenv dotenv = Dotenv.configure()
+                .ignoreIfMissing()
+                .load();
+
         Authentication authentication = new Authentication();
 
-        LoginResponse loginResponse = authentication.login(new LoginRequest("qa@demo.io", "Password123")).as(LoginResponse.class);
+        LoginResponse loginResponse = authentication.login(new LoginRequest(, "Password123")).as(LoginResponse.class);
         HashMap<String, String> tokenInfo = new HashMap<>();
         tokenInfo.put("tokenType",loginResponse.getData().getTokenType());
         tokenInfo.put("token", loginResponse.getData().getAccessToken());
