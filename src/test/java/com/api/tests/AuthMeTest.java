@@ -1,11 +1,9 @@
-package com.api.models.request;
+package com.api.tests;
 
 import com.api.base.Authentication;
+import com.api.models.request.LoginRequest;
 import com.api.models.response.LoginResponse;
 import com.api.models.response.ProfileResponse;
-import io.restassured.http.ContentType;
-import io.restassured.response.Response;
-import org.testng.Assert;
 import org.testng.annotations.Test;
 
 import java.util.HashMap;

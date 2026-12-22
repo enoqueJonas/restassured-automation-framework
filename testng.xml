@@ -3,10 +3,10 @@
 
 <suite name="API Test" thread-count="5">
 
-    <test name="Authentication Tests">
-        <classes>
-            <class name="com.api.tests.LoginTest"/>
-        </classes>
+    <test name="Tests">
+        <packages>
+            <package name="com.api.tests" />
+        </packages>
     </test>
 
 </suite>
