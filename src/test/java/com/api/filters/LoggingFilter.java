@@ -2,6 +2,8 @@ package com.api.filters;
 
 import io.restassured.filter.Filter;
 import io.restassured.filter.FilterContext;
+import io.restassured.http.Header;
+import io.restassured.http.Headers;
 import io.restassured.response.Response;
 import io.restassured.specification.FilterableRequestSpecification;
 import io.restassured.specification.FilterableResponseSpecification;
@@ -22,12 +24,25 @@ public class LoggingFilter implements Filter {
 
     public void logRequest(FilterableRequestSpecification filterableResponseSpecification){
         logger.info("BASE_URI: "+ filterableResponseSpecification.getURI());
-        logger.info("Request Header: "+ filterableResponseSpecification.getHeaders());
+        Headers allHeaders = filterableResponseSpecification.getHeaders();
+
+        for(Header header : allHeaders){
+            if("Authorization".equalsIgnoreCase((header.getName()))){
+                continue;
+            }
+            logger.info(header.getName()+" : "+header.getValue());
+        }
     }
 
     public  void logResponse(Response response) {
+        Headers allHeaders = response.getHeaders();
         logger.info("Status Code: "+ response.getStatusCode());
-        logger.info("Response Headers: "+response.getHeaders());
+        for(Header header : allHeaders){
+            if("Authorization".equalsIgnoreCase((header.getName()))){
+                continue;
+            }
+            logger.info(header.getName()+" : "+header.getValue());
+        }
     }
 
 }

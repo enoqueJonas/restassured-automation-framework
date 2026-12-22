@@ -21,7 +21,7 @@ public class AuthMeTest {
 
         Authentication authentication = new Authentication();
 
-        LoginResponse loginResponse = authentication.login(new LoginRequest(, "Password123")).as(LoginResponse.class);
+        LoginResponse loginResponse = authentication.login(new LoginRequest(dotenv.get("API_EMAIL"), dotenv.get("API_PASSWORD"))).as(LoginResponse.class);
         HashMap<String, String> tokenInfo = new HashMap<>();
         tokenInfo.put("tokenType",loginResponse.getData().getTokenType());
         tokenInfo.put("token", loginResponse.getData().getAccessToken());

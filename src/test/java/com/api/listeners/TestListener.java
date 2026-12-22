@@ -8,38 +8,46 @@ public class TestListener implements ITestListener, ISuiteListener {
 
     private static final Logger logger = LogManager.getLogger(TestListener.class);
 
+    @Override
     public void onStart(ISuite suite){
         logger.info("Started Suite: "+suite.getName());
     }
 
+    @Override
     public void onStart(ITestContext context) {
-        logger.info("Test Class Started!!");
+        logger.info("Test Element Started!!");
     }
 
+    @Override
     public void onFinish(ITestContext context){
-        logger.info("Test Class Finished!!");
-        logger.info("Passed: "+context.getPassedTests());
-        logger.warn("Skipped: "+context.getSkippedTests());
-        logger.error("Failed: "+context.getFailedTests());
+        logger.info("Test Element Finished!!");
+        logger.info("Passed: "+context.getPassedTests().size());
+        logger.warn("Skipped: "+context.getSkippedTests().size());
+        logger.info("Failed: "+context.getFailedTests().size());
     }
 
+    @Override
     public void onTestStart(ITestResult result){
         logger.info("Started!! "+result.getMethod().getMethodName());
         logger.info("Description!! "+ result.getMethod().getDescription());
     }
 
+    @Override
     public void onTestSuccess(ITestResult result){
         logger.info("Passed!! "+result.getMethod().getMethodName());
     }
 
+    @Override
     public void onTestFailure(ITestResult result){
-        logger.error("Failed!! "+result.getMethod().getMethodName());
+        logger.info("Failed!! "+result.getMethod().getMethodName());
     }
 
+    @Override
     public void onTestSkipped(ITestResult result){
         logger.info("Skipped!! "+result.getMethod().getMethodName());
     }
 
+    @Override
     public void onFinish(ISuite suite){
         logger.info("Finished Suite: "+suite.getName());
     }
